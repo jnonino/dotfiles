@@ -2,6 +2,4 @@ python_packages:
   darwin: []
   linux: []
   windows: []
-  shared:
-    - "iterm2"
-    - "virtualenv"
+  shared: []
