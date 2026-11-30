@@ -75,6 +75,7 @@ homebrew:
       - "terraform-docs"
       - "texlive"
       - "trivy"
+      - "uv"
       - "wails"
       - "wget"
       - "yq"
