@@ -47,7 +47,7 @@ jobs:
         if: ${{ matrix.os == 'windows-latest' }}
         run: |
           iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '~/bin'"
-          set PATH=%PATH%;C:\Users\runneradmin\bin
+          echo "$HOME\bin" >> $env:GITHUB_PATH
 
       - name: Chezmoi init
         run: chezmoi init $GH_USERNAME
