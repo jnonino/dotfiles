@@ -37,7 +37,7 @@ jobs:
 
       - name: Install Chezmoi (MacOS)
         if: ${{ matrix.os == 'macos-latest' }}
-        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b $HOME/bin
+        run: sh -c "$(curl -fsLS https://get.chezmoi.io)" -- -b $HOME/bin
 
       - name: Install Chezmoi (Ubuntu)
         if: ${{ matrix.os == 'ubuntu-latest' }}
@@ -45,7 +45,7 @@ jobs:
 
       - name: Install Chezmoi (Windows)
         if: ${{ matrix.os == 'windows-latest' }}
-        run: (irm -useb https://get.chezmoi.io/ps1) | powershell -c -
+        run: iex "&{$(irm 'https://get.chezmoi.io/ps1')}"
 
       - name: Chezmoi init
         run: chezmoi init $GH_USERNAME
