@@ -68,7 +68,6 @@ homebrew:
       - "opa"
       - "openjdk"
       - "pre-commit"
-      - "pyenv"
       - "rbenv"
       - "ruby-build"
       - "shellcheck"

@@ -33,12 +33,6 @@ PATH="${PATH}:${JAVA_HOME}/bin"
 NVM_DIR="{{ joinPath .chezmoi.homeDir ".nvm" }}"
 
 ##########################
-# Python related variables
-##########################
-PYENV_ROOT="{{ joinPath .chezmoi.homeDir ".pyenv" }}"
-PATH="${PATH}:$PYENV_ROOT/bin"
-
-##########################
 # Golang related variables
 ##########################
 GOENV_ROOT="{{ joinPath .chezmoi.homeDir ".goenv" }}"

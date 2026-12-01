@@ -72,10 +72,6 @@ direnv_block_bash='eval "$(direnv hook bash)"'
 direnv_block_zsh='eval "$(direnv hook zsh)"'
 
 ###
-# Pyenv
-pyenv_block='eval "$(pyenv init -)"'
-
-###
 # Goenv
 # goenv_block='eval "$(goenv init -)"
 # PATH=$PATH:$(go env GOPATH)/bin

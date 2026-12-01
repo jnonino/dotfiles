@@ -36,12 +36,6 @@ export JAVA_HOME="$(brew --prefix openjdk)"
 NVM_DIR="{{ joinPath .chezmoi.homeDir ".nvm" }}"
 
 ##########################
-# Python related variables
-##########################
-PYENV_ROOT="{{ joinPath .chezmoi.homeDir ".pyenv" }}"
-PATH="${PATH}:$PYENV_ROOT/bin"
-
-##########################
 # Golang related variables
 ##########################
 GOENV_ROOT="{{ joinPath .chezmoi.homeDir ".goenv" }}"
