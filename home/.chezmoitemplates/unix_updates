@@ -6,7 +6,7 @@ brew cleanup
 
 # Configure Python
 echo "Installing latest Python with uv"
-uv python install
+uv python install --default
 
 # Configure Go version manager
 echo "Installing latest Go with goenv"
