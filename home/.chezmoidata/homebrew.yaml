@@ -84,7 +84,6 @@ homebrew:
       - "zsh-history-substring-search"
       - "zsh-syntax-highlighting"
     casks:
-      - "azure-cli"
       - "claude-code"
       - "codex"
       - "font-agave-nerd-font"
