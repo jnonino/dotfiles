@@ -25,6 +25,11 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 {{ end }}
 
+################
+# Local binaries
+################
+PATH="${PATH}:{{ joinPath .chezmoi.homeDir ".local/bin" }}"
+
 ########################
 # Java related variables
 ########################
