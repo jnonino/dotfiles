@@ -24,7 +24,7 @@ jobs:
         os:
           - macos-latest
           - ubuntu-latest
-          # - windows-latest
+          - windows-latest
     runs-on: ${{ matrix.os }}
     steps:
       - name: Update system (only for Ubuntu)
@@ -49,7 +49,6 @@ jobs:
 
       - name: Chezmoi init
         run: chezmoi init $GH_USERNAME
-        # run: chezmoi init https://github.com/$GH_USERNAME/dotfiles.git
 
       - name: Chezmoi diff
         run: chezmoi diff
