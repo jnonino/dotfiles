@@ -65,7 +65,8 @@ command -v brew >/dev/null 2>&1 || { echo "Homebrew not found" >&2; exit 1; }
 ################
 # Update Chezmoi
 echo "Update Chezmoi"
-CHEZMOI_BINARY_PATH=$(dirname "$(command -v chezmoi)")
-sh -c "$(curl -fsLS https://get.chezmoi.io)" -- -b $CHEZMOI_BINARY_PATH
+chezmoi upgrade --verbose
+# CHEZMOI_BINARY_PATH=$(dirname "$(command -v chezmoi)")
+# sh -c "$(curl -fsLS https://get.chezmoi.io)" -- -b $CHEZMOI_BINARY_PATH
 
 {{ end -}}
