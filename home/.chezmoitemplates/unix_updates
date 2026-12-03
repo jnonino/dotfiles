@@ -54,6 +54,11 @@ tfswitch --product=opentofu --latest
 
 # Update Chezmoi
 echo "Update Chezmoi"
-chezmoi upgrade --verbose
-# CHEZMOI_BINARY_PATH=$(dirname "$(command -v chezmoi)")
-# sh -c "$(curl -fsLS https://get.chezmoi.io)" -- -b $CHEZMOI_BINARY_PATH
+CHEZMOI_BIN="$(command -v chezmoi)"
+CHEZMOI_DIR="$(dirname "$CHEZMOI_BIN")"
+
+# Temp dir on the same filesystem so mv is an atomic rename
+TMP_DIR="$(mktemp -d "$CHEZMOI_DIR/.chezmoi-update.XXXXXX")"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- -b "$TMP_DIR" && mv -f "$TMP_DIR/chezmoi" "$CHEZMOI_BIN"
