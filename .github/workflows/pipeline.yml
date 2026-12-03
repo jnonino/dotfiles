@@ -2,51 +2,59 @@ name: Test Chezmoi repo
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-chezmoi-${{ github.ref }}
 
 env:
   GH_USERNAME: jnonino
 
 jobs:
-  # Commented because they consume lots of credits
-  # macos:
-  #   runs-on: macOS-latest
-  #   steps:
-  #     - name: Install Chezmoi
-  #       run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b $HOME/bin
-  #     - name: Chezmoi init
-  #       run: chezmoi init $GH_USERNAME
-  #     - name: Chezmoi diff
-  #       run: chezmoi diff
-  #     - name: Configure dotfiles
-  #       run: chezmoi apply --force --verbose --debug
-
-  linux:
-    runs-on: ubuntu-latest
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - ubuntu-latest
+          - windows-latest
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Update system
+      - name: Update system (only for Ubuntu)
+        if: ${{ matrix.os == 'ubuntu-latest' }}
         run: sudo apt-get update
-      - name: Install Zsh
+
+      - name: Install Zsh (only for Ubuntu)
+        if: ${{ matrix.os == 'ubuntu-latest' }}
         run: sudo apt-get install -y zsh
-      - name: Install Chezmoi
+
+      - name: Install Chezmoi (MacOS)
+        if: ${{ matrix.os == 'macos-latest' }}
+        run: sh -c "$(curl -fsLS https://get.chezmoi.io)" -- -b $HOME/bin
+
+      - name: Install Chezmoi (Ubuntu)
+        if: ${{ matrix.os == 'ubuntu-latest' }}
         run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b $HOME/.local/bin
+
+      - name: Install Chezmoi (Windows)
+        if: ${{ matrix.os == 'windows-latest' }}
+        run: |
+          iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '~/bin'"
+          echo "$HOME\bin" >> $env:GITHUB_PATH
+
       - name: Chezmoi init
-        run: chezmoi init https://github.com/$GH_USERNAME/dotfiles.git
+        run: chezmoi init $GH_USERNAME
+
       - name: Chezmoi diff
         run: chezmoi diff
+
       - name: Configure dotfiles
         run: chezmoi apply --force --verbose --debug
-
-  # Commented because they consume lots of credits
-  # windows:
-  #   runs-on: windows-latest
-  #   steps:
-  #     - name: Install Chezmoi
-  #       run: (irm -useb https://get.chezmoi.io/ps1) | powershell -c -
-  #     - name: Chezmoi init
-  #       run: chezmoi init $GH_USERNAME
-  #     - name: Chezmoi diff
-  #       run: chezmoi diff
-  #     - name: Configure dotfiles
-  #       run: chezmoi apply --force --verbose --debug
