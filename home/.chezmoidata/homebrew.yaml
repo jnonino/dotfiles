@@ -78,6 +78,7 @@ homebrew:
       - "wails"
       - "wget"
       - "yq"
+      - "zizmor"
       - "zsh"
       - "zsh-autosuggestions"
       - "zsh-completions"
