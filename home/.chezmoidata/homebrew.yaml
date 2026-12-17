@@ -8,7 +8,6 @@ homebrew:
       - "blender"
       - "chatgpt"
       - "claude"
-      - "cmux"
       - "displaylink"
       - "docker-desktop"
       - "fuse-t"
